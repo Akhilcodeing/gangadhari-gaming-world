@@ -1,0 +1,364 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gangadhari Gaming World — Mythology Comes Alive</title>
+<meta name="description" content="Gangadhari Gaming World crafts mythology-driven action games — Kesari Nandana, Astra Purusha, and Love Me If You Dare. Download the APKs, watch trailers, read the comics.">
+<link rel="icon" href="{% static 'core/assets/images/logo.jpg' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "{% static 'core/js/vendor/three/build/three.module.js' %}",
+    "three/addons/": "{% static 'core/js/vendor/three/examples/jsm/' %}"
+  }
+}
+</script>
+</head>
+<body>
+<script>window.STATIC_BASE = "{% static 'core/' %}";</script>
+
+<!-- Loader -->
+<div id="loader">
+  <svg class="mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="30" r="16" stroke="#c9a24d" stroke-width="4"/>
+    <rect x="46" y="44" width="8" height="40" rx="3" fill="#c9a24d"/>
+    <rect x="34" y="80" width="32" height="8" rx="3" fill="#c9a24d"/>
+  </svg>
+  <p id="loader-text">Awakening the Gada</p>
+  <div class="bar"><div class="bar-fill"></div></div>
+</div>
+
+<!-- Regular (non-module) script: guarantees the loader is dismissed no
+     matter what happens with the 3D module below (blocked CDN, WebGL
+     unavailable, opened via file:// instead of a server, slow network...).
+     This must never depend on scene.js actually running. -->
+<script>
+  window.__hideLoader = function () {
+    var el = document.getElementById("loader");
+    if (el) el.classList.add("hidden");
+    document.body.classList.add("loaded");
+  };
+
+  // Hard ceiling: whatever happens, don't leave anyone staring at this.
+  window.__loaderFailSafe = setTimeout(window.__hideLoader, 7000);
+
+  // Opening the file directly (double-click) blocks ES module imports —
+  // there's no point waiting on a 3D scene that will never start.
+  if (location.protocol === "file:") {
+    var t = document.getElementById("loader-text");
+    if (t) t.textContent = "Open this over a local server, not as a file";
+    clearTimeout(window.__loaderFailSafe);
+    setTimeout(window.__hideLoader, 1800);
+  }
+</script>
+
+<!-- Nav -->
+<header class="site-nav">
+  <a class="brand" href="#top">
+    <img src="{% static 'core/assets/images/logo.jpg' %}" alt="Gangadhari Gaming World logo">
+    <span class="brand-name">GANGADHARI<span>Gaming World</span></span>
+  </a>
+  <nav class="links">
+    <a href="#games">Sagas</a>
+    <a href="#trailers">Trailers</a>
+    <a href="#comics">Comics</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<canvas id="hero-canvas"></canvas>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <p class="hero-kicker">A Studio Forged In Myth</p>
+    <h1>GANGADHARI<br>GAMING WORLD</h1>
+    <p class="hero-sub">We turn epics into playable worlds. Wield the gada, walk the sagas of Kesari Nandana and Astra Purusha, and step into stories carried down through generations.</p>
+    <div class="hero-cta">
+      <a href="#games" class="btn btn-primary">Enter the Sagas</a>
+      <a href="#trailers" class="btn btn-ghost">Watch Trailers</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<!-- Games / Sagas -->
+<section class="section" id="games">
+  <div class="section-inner">
+    <p class="eyebrow reveal">
+      <svg class="mark" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="16" stroke="#ff6b1a" stroke-width="6"/><rect x="44" y="46" width="12" height="38" fill="#ff6b1a"/><rect x="30" y="80" width="40" height="10" fill="#ff6b1a"/></svg>
+      The Sagas
+    </p>
+    <h2 class="section-title reveal">Two Sagas. Five Chapters. One Mythos.</h2>
+    <p class="section-lede reveal">Each saga unfolds across numbered chapters, released in sequence. Download the app once — every chapter of that saga plays inside it.</p>
+
+    <!-- Kesari Nandana -->
+    <article class="saga reveal">
+      <div class="saga-head">
+        <div>
+          <h3>Kesari Nandana</h3>
+          <p>Son of Kesari. The story of devotion, strength, and the making of a legend — told across three chapters.</p>
+        </div>
+      </div>
+      <div class="chapters">
+        <div class="chapter-card">
+          <div class="chapter-art"><img src="{% static 'core/assets/images/titles/kn-series1.jpeg' %}" alt="Kesari Nandana Series 1: Son Of Kesari" loading="lazy"></div>
+          <div class="chapter-body">
+            <p class="chapter-num">Series 01</p>
+            <h4>Son Of Kesari</h4>
+            <p>The origin — where a devoted son first rises to answer a call greater than himself.</p>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-art"><img src="{% static 'core/assets/images/titles/kn-series2.jpg' %}" alt="Kesari Nandana Series 2: The Cursed Temple" loading="lazy"></div>
+          <div class="chapter-body">
+            <p class="chapter-num">Series 02</p>
+            <h4>The Cursed Temple</h4>
+            <p>A forgotten shrine, a binding curse, and a trial that tests more than strength.</p>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-art"><img src="{% static 'core/assets/images/titles/kn-series3.jpeg' %}" alt="Kesari Nandana Series 3: The Beginning Of Devotion" loading="lazy"></div>
+          <div class="chapter-body">
+            <p class="chapter-num">Series 03</p>
+            <h4>The Beginning Of Devotion</h4>
+            <p>Where devotion stops being a virtue and becomes a weapon.</p>
+          </div>
+        </div>
+      </div>
+      <div class="saga-actions">
+        <a class="btn btn-primary" href="{% static 'core/assets/downloads/kesari-nandana.apk' %}" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+          Download APK
+        </a>
+        <span class="apk-meta">Android · v1.0 · arm64-v8a / armeabi-v7a</span>
+      </div>
+    </article>
+
+    <!-- Astra Purusha -->
+    <article class="saga reveal">
+      <div class="saga-head">
+        <div>
+          <h3>Astra Purusha</h3>
+          <p>The warrior of divine weapons. A two-part saga of rise and pilgrimage.</p>
+        </div>
+      </div>
+      <div class="chapters">
+        <div class="chapter-card">
+          <div class="chapter-art"><img src="{% static 'core/assets/images/titles/ap-part1.png' %}" alt="Astra Purusha Part 1: Rise Of Dharma" loading="lazy"></div>
+          <div class="chapter-body">
+            <p class="chapter-num">Part 01</p>
+            <h4>Rise Of Dharma</h4>
+            <p>An unlikely bearer of celestial weapons stands against a world tilting off balance.</p>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-art"><img src="{% static 'core/assets/images/titles/ap-part2.png' %}" alt="Astra Purusha Part 2: Sapthagiri Yatra" loading="lazy"></div>
+          <div class="chapter-body">
+            <p class="chapter-num">Part 02</p>
+            <h4>Sapthagiri Yatra</h4>
+            <p>A pilgrimage across seven hills, each guarding a truth the hero must earn.</p>
+          </div>
+        </div>
+      </div>
+      <div class="saga-actions">
+        <a class="btn btn-primary" href="{% static 'core/assets/downloads/astra-purusha.apk' %}" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+          Download APK
+        </a>
+        <span class="apk-meta">Android · v1.0 · arm64-v8a / armeabi-v7a</span>
+      </div>
+    </article>
+
+    <!-- Love Me If You Dare -->
+    <article class="standalone reveal">
+      <div class="chapter-art"><img src="{% static 'core/assets/images/titles/lmiyd.jpeg' %}" alt="Love Me If You Dare poster" loading="lazy"></div>
+      <div class="standalone-body">
+        <span class="status-pill">Coming Soon</span>
+        <h3>Love Me If You Dare</h3>
+        <p>A departure from the sagas — a horror-tinged romance where affection comes with a warning. The 3D reveal above is drawn from this world. The Android build isn't public yet; the trailer is, below.</p>
+        <a class="btn btn-ghost" href="#trailers" style="margin-top:16px;">Watch the Trailer</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Trailers -->
+<section class="section" id="trailers" style="background:var(--panel-2);">
+  <div class="section-inner">
+    <p class="eyebrow reveal">
+      <svg class="mark" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="16" stroke="#ff6b1a" stroke-width="6"/><rect x="44" y="46" width="12" height="38" fill="#ff6b1a"/><rect x="30" y="80" width="40" height="10" fill="#ff6b1a"/></svg>
+      First Look
+    </p>
+    <h2 class="section-title reveal">Trailers</h2>
+    <p class="section-lede reveal">Motion tells what the poster can't. Sound on.</p>
+
+    <h3 class="video-group-title reveal">Kesari Nandana</h3>
+    <div class="video-grid reveal">
+      <figure class="video-card">
+        <video controls preload="metadata" poster="{% static 'core/assets/images/titles/kn-series1.jpeg' %}">
+          <source src="{% static 'core/assets/videos/game-trailer.mp4' %}" type="video/mp4">
+        </video>
+        <figcaption>Son Of Kesari — Title Release</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video controls preload="metadata" poster="{% static 'core/assets/images/titles/kn-series1.jpeg' %}">
+          <source src="{% static 'core/assets/videos/game-teaser.mp4' %}" type="video/mp4">
+        </video>
+        <figcaption>Son Of Kesari — Series 1 Teaser</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video controls preload="metadata" poster="{% static 'core/assets/images/titles/kn-series2.jpg' %}">
+          <source src="{% static 'core/assets/videos/s2.mp4' %}" type="video/mp4">
+        </video>
+        <figcaption>The Cursed Temple — Title Video</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video controls preload="metadata" poster="{% static 'core/assets/images/titles/kn-series2.jpg' %}">
+          <source src="{% static 'core/assets/videos/kn-cursed-temple-title-song.mp4' %}" type="video/mp4">
+        </video>
+        <figcaption>The Cursed Temple — Title Song</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="video-group-title reveal">Astra Purusha</h3>
+    <div class="video-grid reveal">
+      <figure class="video-card">
+        <video controls preload="metadata" poster="{% static 'core/assets/images/titles/ap-part1.png' %}">
+          <source src="{% static 'core/assets/videos/astra-purusha-teaser.mp4' %}" type="video/mp4">
+        </video>
+        <figcaption>Rise Of Dharma — Teaser</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="video-group-title reveal">Love Me If You Dare</h3>
+    <div class="video-grid reveal">
+      <figure class="video-card">
+        <video controls preload="metadata" poster="{% static 'core/assets/images/titles/lmiyd.jpeg' %}">
+          <source src="{% static 'core/assets/videos/love-me.mp4' %}" type="video/mp4">
+        </video>
+        <figcaption>Title Release</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video controls preload="metadata" poster="{% static 'core/assets/images/titles/lmiyd.jpeg' %}">
+          <source src="{% static 'core/assets/videos/love-me-english.mp4' %}" type="video/mp4">
+        </video>
+        <figcaption>English</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video controls preload="metadata" poster="{% static 'core/assets/images/titles/lmiyd.jpeg' %}">
+          <source src="{% static 'core/assets/videos/love-me-telugu.mp4' %}" type="video/mp4">
+        </video>
+        <figcaption>Telugu</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Comics -->
+<section class="section" id="comics">
+  <div class="section-inner">
+    <p class="eyebrow reveal">
+      <svg class="mark" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="16" stroke="#ff6b1a" stroke-width="6"/><rect x="44" y="46" width="12" height="38" fill="#ff6b1a"/><rect x="30" y="80" width="40" height="10" fill="#ff6b1a"/></svg>
+      The Lore
+    </p>
+    <h2 class="section-title reveal">Comics</h2>
+    <p class="section-lede reveal">The panels behind the games. Click any page to open it full-size.</p>
+    <div class="comic-grid reveal" id="comic-grid"></div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about" style="background:var(--panel-2);">
+  <div class="section-inner about-grid">
+    <div class="about-copy reveal">
+      <p class="eyebrow">
+        <svg class="mark" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="16" stroke="#ff6b1a" stroke-width="6"/><rect x="44" y="46" width="12" height="38" fill="#ff6b1a"/><rect x="30" y="80" width="40" height="10" fill="#ff6b1a"/></svg>
+        About The Studio
+      </p>
+      <h2 class="section-title">Where Myth Becomes Playable</h2>
+      <p>Gangadhari Gaming World is built on a simple belief: the epics we grew up hearing were never meant to just be read — they were meant to be lived. We build action-adventure games that carry real mythological weight, not just borrowed names.</p>
+      <p>Every saga is released chapter by chapter, so the story can be told the way it was always told — in parts, around a fire, waiting for the next one.</p>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar">
+        <h4>Rooted in Story</h4>
+        <p>Every game starts as a comic and a script before it becomes a build — the mythology comes first, the mechanics serve it.</p>
+      </div>
+      <div class="pillar">
+        <h4>Built in Chapters</h4>
+        <p>Sagas ship as numbered series and parts, so players follow the same arc the source stories were told in.</p>
+      </div>
+      <div class="pillar">
+        <h4>A Small, Independent Team</h4>
+        <p>Developers, artists, and storytellers working directly on each release, from first sketch to APK.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <p class="eyebrow reveal">
+      <svg class="mark" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="30" r="16" stroke="#ff6b1a" stroke-width="6"/><rect x="44" y="46" width="12" height="38" fill="#ff6b1a"/><rect x="30" y="80" width="40" height="10" fill="#ff6b1a"/></svg>
+      Get In Touch
+    </p>
+    <h2 class="section-title reveal">Contact</h2>
+    <div class="contact-card reveal">
+      <ul class="contact-list">
+        <li><span>Founder</span>Gangadhari Suresh Akhil</li>
+        <li><span>Email</span><a href="mailto:gangadharistudios@gmail.com">gangadharistudios@gmail.com</a></li>
+        <li><span>Phone</span><a href="tel:+916304003425">+91 63040 03425</a></li>
+      </ul>
+      <a class="btn btn-primary" href="mailto:gangadharistudios@gmail.com">Say Namaste</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>&copy; 2024–2025 Gangadhari Gaming World. All rights reserved.</span>
+  <span>Mythology comes alive.</span>
+</footer>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button class="close" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" aria-label="Previous page">&#10094;</button>
+  <img src="" alt="Comic page enlarged">
+  <button class="lb-nav lb-next" aria-label="Next page">&#10095;</button>
+  <span class="lb-count"></span>
+</div>
+
+<script>
+  // Build the comics gallery from a manifest so markup stays short
+  const comics = [
+    "comic.jpg","comic2.png","comic3.jpg","comic4.jpg","comic5.jpg","comic6.jpg",
+    "comic7.jpg","comic8.jpg","comic9.png","comic10.jpg","comic11.jpg","comic12.jpg",
+    "comic13.jpg","comic14.jpg","comic15.jpg","comic16.jpg","comic17.jpg","comic18.jpg"
+  ];
+  const grid = document.getElementById("comic-grid");
+  window.__comics = comics;
+  grid.innerHTML = comics.map((f, i) => `
+    <figure data-index="${i}">
+      <img src="{% static 'core/assets/images/comics/' %}${f}" alt="Comic page ${i + 1}" loading="lazy">
+      <span class="page-num">${String(i + 1).padStart(2, "0")}</span>
+    </figure>
+  `).join("");
+</script>
+
+<script type="module" src="{% static 'core/js/scene.js' %}"></script>
+<script src="{% static 'core/js/main.js' %}"></script>
+</body>
+</html>
